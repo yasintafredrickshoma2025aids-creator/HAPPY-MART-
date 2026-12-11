@@ -1,0 +1,10 @@
+.hm-customer-page {
+  padding-top: 32px;
+}
+
+.hm-customer-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}

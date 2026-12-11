@@ -1,0 +1,10 @@
+.hm-admin-page {
+  padding-top: 32px;
+}
+
+.hm-admin-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}

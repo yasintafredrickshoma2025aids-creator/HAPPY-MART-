@@ -1,0 +1,288 @@
+/* ============================================================
+   HappyMart Navbar
+   ============================================================ */
+
+.hm-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--hm-white);
+  border-bottom: 1px solid var(--hm-border);
+  box-shadow: 0 1px 8px rgb(0 0 0 / 6%);
+  height: var(--hm-nav-height);
+}
+
+.hm-navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--hm-nav-height);
+}
+
+/* ---- Logo ---- */
+.hm-navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.hm-navbar__logo-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.hm-navbar__logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--hm-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.hm-navbar__logo-text span {
+  color: var(--hm-orange);
+}
+
+/* ---- Search bar ---- */
+.hm-navbar__search {
+  display: flex;
+  flex: 1;
+  max-width: 480px;
+  border: 1.5px solid var(--hm-border);
+  border-radius: var(--hm-radius-full);
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.hm-navbar__search:focus-within {
+  border-color: var(--hm-orange);
+  box-shadow: 0 0 0 3px rgb(249 115 22 / 12%);
+}
+
+.hm-navbar__search input {
+  flex: 1;
+  padding: 9px 16px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: var(--hm-bg);
+  color: var(--hm-text-primary);
+  min-width: 0;
+}
+
+.hm-navbar__search button {
+  padding: 0 14px;
+  border: none;
+  background: var(--hm-orange);
+  color: var(--hm-white);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.hm-navbar__search button:hover {
+  background: var(--hm-orange-dark);
+}
+
+/* ---- Right actions ---- */
+.hm-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hm-navbar__link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hm-text-secondary);
+  padding: 6px 10px;
+  border-radius: var(--hm-radius);
+  transition: color 0.12s, background 0.12s;
+}
+
+.hm-navbar__link:hover,
+.hm-navbar__link.active {
+  color: var(--hm-orange);
+  background: var(--hm-orange-pale);
+}
+
+/* ---- Cart ---- */
+.hm-navbar__cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--hm-radius);
+  font-size: 20px;
+  color: var(--hm-text-secondary);
+  transition: background 0.12s;
+}
+
+.hm-navbar__cart:hover {
+  background: var(--hm-orange-pale);
+  color: var(--hm-orange);
+}
+
+.hm-navbar__cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--hm-orange);
+  color: var(--hm-white);
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--hm-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* ---- Hamburger ---- */
+.hm-navbar__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-navbar__burger-icon,
+.hm-navbar__burger-icon::before,
+.hm-navbar__burger-icon::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--hm-text-primary);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+  position: relative;
+}
+
+.hm-navbar__burger-icon::before,
+.hm-navbar__burger-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.hm-navbar__burger-icon::before { top: -7px; }
+.hm-navbar__burger-icon::after  { top: 7px; }
+
+.hm-navbar__burger-icon.open { background: transparent; }
+.hm-navbar__burger-icon.open::before { transform: rotate(45deg) translate(5px, 5px); }
+.hm-navbar__burger-icon.open::after  { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ---- Mobile menu ---- */
+.hm-navbar__mobile {
+  position: absolute;
+  top: var(--hm-nav-height);
+  left: 0;
+  right: 0;
+  background: var(--hm-white);
+  border-bottom: 1px solid var(--hm-border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--hm-shadow);
+}
+
+.hm-navbar__mobile-search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hm-navbar__mobile-search input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--hm-border);
+  border-radius: var(--hm-radius);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.hm-navbar__mobile-search input:focus {
+  border-color: var(--hm-orange);
+}
+
+.hm-navbar__mobile-search button {
+  padding: 10px 16px;
+  border: none;
+  background: var(--hm-orange);
+  color: var(--hm-white);
+  border-radius: var(--hm-radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hm-navbar__mobile-link {
+  display: block;
+  padding: 11px 14px;
+  border-radius: var(--hm-radius);
+  color: var(--hm-text-secondary);
+  font-weight: 500;
+  font-size: 15px;
+  transition: background 0.12s, color 0.12s;
+  text-align: left;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  font-family: inherit;
+}
+
+.hm-navbar__mobile-link:hover,
+.hm-navbar__mobile-link.active {
+  background: var(--hm-orange-pale);
+  color: var(--hm-orange-dark);
+}
+
+.hm-navbar__mobile-logout {
+  color: var(--hm-error);
+}
+
+.hm-navbar__mobile-logout:hover {
+  background: var(--hm-error-bg);
+  color: var(--hm-error);
+}
+
+.hm-navbar__mobile-divider {
+  border: none;
+  border-top: 1px solid var(--hm-border);
+  margin: 8px 0;
+}
+
+/* ---- Responsive breakpoint ---- */
+@media (max-width: 768px) {
+  .hm-navbar__search {
+    display: none;
+  }
+
+  .hm-navbar__actions {
+    display: none;
+  }
+
+  .hm-navbar__burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 400px) {
+  .hm-navbar__logo-text {
+    font-size: 17px;
+  }
+}

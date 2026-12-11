@@ -1,0 +1,94 @@
+.hm-marketplace {
+  padding-top: 32px;
+}
+
+.hm-marketplace__layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---- Sidebar ---- */
+.hm-marketplace__sidebar {
+  background: var(--hm-white);
+  border: 1px solid var(--hm-border);
+  border-radius: var(--hm-radius-lg);
+  padding: 20px;
+  position: sticky;
+  top: calc(var(--hm-nav-height) + 16px);
+}
+
+.hm-marketplace__sidebar h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hm-text-muted);
+  margin-bottom: 12px;
+}
+
+.hm-marketplace__cats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-marketplace__cat-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--hm-radius);
+  font: inherit;
+  font-size: 14px;
+  color: var(--hm-text-secondary);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.hm-marketplace__cat-btn:hover {
+  background: var(--hm-orange-pale);
+  color: var(--hm-orange-dark);
+}
+
+.hm-marketplace__cat-btn.active {
+  background: var(--hm-orange-pale);
+  color: var(--hm-orange-dark);
+  font-weight: 600;
+}
+
+/* ---- Main ---- */
+.hm-marketplace__main {
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .hm-marketplace__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-marketplace__sidebar {
+    position: static;
+  }
+
+  .hm-marketplace__cats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hm-marketplace__cat-btn {
+    width: auto;
+    padding: 6px 12px;
+    border: 1px solid var(--hm-border);
+    border-radius: var(--hm-radius-full);
+    font-size: 13px;
+  }
+
+  .hm-marketplace__cat-btn.active {
+    border-color: var(--hm-orange);
+  }
+}

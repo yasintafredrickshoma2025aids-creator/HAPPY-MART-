@@ -1,0 +1,73 @@
+.hm-contact {
+  padding-top: 40px;
+}
+
+.hm-contact__wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.hm-contact__info h1 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  margin: 12px 0 14px;
+}
+
+.hm-contact__info > p {
+  font-size: 15px;
+  color: var(--hm-text-secondary);
+  margin-bottom: 28px;
+}
+
+.hm-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hm-contact__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 22px;
+}
+
+.hm-contact__detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-contact__detail strong {
+  font-size: 13px;
+  color: var(--hm-text-muted);
+  font-weight: 600;
+}
+
+.hm-contact__detail a,
+.hm-contact__detail span {
+  font-size: 15px;
+  color: var(--hm-text-primary);
+}
+
+.hm-contact__detail a:hover {
+  color: var(--hm-orange);
+}
+
+.hm-contact__card {
+  padding: 32px;
+}
+
+.hm-contact__card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .hm-contact__wrap {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,18 @@
+.hm-product-page {
+  padding-top: 28px;
+}
+
+.hm-product-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hm-text-secondary);
+  margin-bottom: 24px;
+  transition: color 0.12s;
+}
+
+.hm-product-page__back:hover {
+  color: var(--hm-orange);
+}

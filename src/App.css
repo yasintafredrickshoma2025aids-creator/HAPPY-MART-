@@ -1,0 +1,11 @@
+/* App shell */
+.hm-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hm-app > *:last-child {
+  /* Footer stays at the bottom */
+  margin-top: auto;
+}

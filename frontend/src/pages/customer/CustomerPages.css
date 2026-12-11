@@ -1,0 +1,23 @@
+.hm-customer-page {
+  padding-top: 32px;
+}
+
+.hm-customer-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hm-checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .hm-checkout-layout {
+    grid-template-columns: 1fr;
+  }
+}
