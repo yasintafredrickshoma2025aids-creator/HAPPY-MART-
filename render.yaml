@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: happymart-api
+    env: node
+    region: singapore   # closest to Tanzania
+    plan: free
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000       # Render assigns its own PORT; this is ignored at runtime
+      - key: MONGO_URL
+        sync: false        # fill in Render dashboard – never hardcode here
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false        # set to your Vercel URL after deploy
